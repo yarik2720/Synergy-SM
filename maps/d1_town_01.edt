@@ -328,6 +328,12 @@ d1_town_01
 				OnMapSpawn "crushtrap_01_switch_01,AddOutput,OnPressed syn_vint_trigger_car1:Enable::1:1,0,-1"
 				OnMapSpawn "crushtrap_02_switch_01,AddOutput,OnPressed syn_vint_trigger_car2:Enable::1:1,0,-1"} }
 
+//Car traps lift with any number of players on the car (players don't collide, any number fit on the roof).
+//The slide motor's force is SetVelocity * SystemLoadScale * ballast mass (879 kg): at 3 it carries the 2000 kg car
+//plus ~70 players (trap 1, speed 10) or ~50 (trap 2, speed 8). 40 covers ~1000+. Only the force limit, not the speed.
+		edit {targetname "crushtrap_01_ballast01_slide" values {SystemLoadScale "40"} }
+		edit {targetname "crushtrap_02_ballast01_slide" values {SystemLoadScale "40"} }
+
 //Trav|Edt add antirush at endlevel
 		create {classname "trigger_coop"
 			origin "240 705 -3265"

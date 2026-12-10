@@ -83,6 +83,14 @@ d2_coast_12
 
 //--Extra--
 
+		create {classname "trigger_once"
+			origin "2144 -304 728.5"//1904 272 728.5
+			values {edt_getbspmodelfor_classname "trigger_once"
+				edt_getbspmodelfor_origin "2144 -304 728.5"
+				spawnflags "1"
+				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"
+				OnTrigger "syn_spawn_manager,MovePlayers,,0,-1"} }
+
 //Trav|Edt -  add more combine
 // Half-Life 2 20th Anniversary Update - Disabling this for now. Insane number of soldiers for low player count, needs balancing.
 //		create {classname "npc_combine_s"

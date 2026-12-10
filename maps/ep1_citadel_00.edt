@@ -88,7 +88,14 @@ ep1_citadel_00
 				OnTrigger "trav_intro_hud,Start,45,0,1"
 				OnTrigger "viewcontrol_black,Enable,,0.1,1"//point_viewcontrol_01
 				//OnEndTouch "!activator,SetHealth,47,5,-1"
-				OnTrigger "vehicle_blackout,EnterVehicleImmediate,,1,-1"} }//force all players into vehicle to avoid mysterious stuff
+				OnTrigger "syn_intro_enter_relay,Trigger,,0,-1"} }//force all players into vehicle to avoid mysterious stuff
+
+// Killing trav_intro_trigger doesn't cancel the already queued 1s EnterVehicleImmediate, so a player spawning at
+// syn_spawn_player_1 right before ss_DogIntro ends pulled everyone back into vehicle_blackout after the exit.
+// Queue it on a relay instead so OnScriptEvent01 can CancelPending.
+		create {classname "logic_relay"
+			values {targetname "syn_intro_enter_relay"
+				OnTrigger "vehicle_blackout,EnterVehicleImmediate,,1,-1"} }
 
 	//	create {classname "logic_relay"
 	//		values {targetname "relay_Intro_setup_view"
@@ -176,6 +183,7 @@ ep1_citadel_00
 				OnStartTouch "!activator,SetDamageFilter,,12,-1"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_4,0,1"
 				OnTrigger "syn_spawn_manager,TeleportPlayers,syn_spawn_player_4TP,2,1"
+				OnTrigger "van,ExitVehicle,,2,1"
 				//OnTrigger "syn_van_kill,Enable,,3,1"
 				OnTrigger "syn_van_teleport,Enable,,2,1"
 				//OnTrigger "van,Lock,,2,1" //no workie? [code fix]
@@ -365,6 +373,8 @@ ep1_citadel_00
 				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 syn_equip_start:Enable::0:-1,0,-1"
 				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 syn_equip_start:EquipAllPlayers::0:-1,0,-1"
 				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 trav_intro_trigger:Kill::0:-1,0,-1"
+				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 syn_intro_enter_relay:CancelPending::0:-1,0,-1"
+				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 syn_intro_enter_relay:Kill::0:-1,0,-1"
 				OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 syn_spawn_manager:TeleportPlayers:syn_spawn_player_2TP:0.1:-1,0,-1"
 					OnMapSpawn "ss_DogIntro,AddOutput,OnScriptEvent01 ghostanim_DogIntro:Kill::0:-1,0,-1"
 				OnMapSpawn "ss_DogIntro,AddOutput,targetname ss_DogIntro,1,-1"

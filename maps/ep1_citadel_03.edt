@@ -193,6 +193,36 @@ ep1_citadel_03
 			values {spawnflags "1"
 				OnMapSpawn "sound_radiation_warning,AddOutput,OnPlaySound sound_radiation_warning:Kill::0.1:-1,0,-1"} }
 
+		// Ball tubes stop firing when one player leaves the trigger while others are still inside:
+		// OnEndTouch fires per player, so disable the launch timers only once the last player leaves
+		delete { classname "trigger_multiple" origin "3664 11468.6 4800" }
+		create { classname "trigger_multiple" origin "3664 11468.6 4800"
+			values {
+				"edt_getbspmodelfor_classname" "trigger_multiple"
+				"edt_getbspmodelfor_origin" "3664 11468.6 4800"
+				"spawnflags" "1"
+				"wait" "1"
+				"StartDisabled" "0"
+				"OnStartTouch" "timer_ball_tube,Enable,,0,-1"
+				"OnEndTouchAll" "timer_ball_tube,Disable,,0,-1"
+				"OnStartTouch" "relay_ball_spawner_master,Trigger,,0,-1"
+			}
+		}
+
+		delete { classname "trigger_multiple" origin "1880.46 12932.3 5444" }
+		create { classname "trigger_multiple" origin "1880.46 12932.3 5444"
+			values {
+				"edt_getbspmodelfor_classname" "trigger_multiple"
+				"edt_getbspmodelfor_origin" "1880.46 12932.3 5444"
+				"spawnflags" "1"
+				"wait" "1"
+				"StartDisabled" "0"
+				"OnStartTouch" "timer_ball_tube1,Enable,,0,-1"
+				"OnEndTouchAll" "timer_ball_tube1,Disable,,0,-1"
+				"OnTrigger" "autosave,Save,,0,1"
+			}
+		}
+
 		// activate checkpoint after the exit elevator starts to move
 	//	delete { classname "trigger_multiple" origin "1152 13654 5312" }
 	//	create { classname "trigger_multiple" origin "1152 13654 5312"

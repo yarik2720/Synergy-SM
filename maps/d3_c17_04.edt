@@ -156,7 +156,7 @@ d3_c17_04
 
 //Trav|Edt - autirush
 		create {classname "trigger_coop"
-			origin "28 -6042 183.5"
+			origin "170.5 -5813 183.5" // "28 -6042 183.5"
 			values {
 				edt_getbspmodelfor_classname "trigger_once"
 				edt_getbspmodelfor_origin "-1467 -4081 376.5"

@@ -234,6 +234,46 @@ ep2_outland_01
 				model "*216"
 			}
 		}
+
+		// fix alyx not doing anything when the plug is plugged in too quickly
+		create { classname "logic_relay"
+			values {
+				targetname "relay_plug"
+				OnTrigger "timer_plug_nags,Enable,,0,-1"
+				OnTrigger "lcs_alyx_monitorsout,Pause,,0,-1"
+			}
+		}
+
+		delete {targetname "lcs_alyx_monitorsout"}
+		create { classname "logic_choreographed_scene"
+			values {
+				targetname "lcs_alyx_monitorsout"
+				SceneFile "scenes/outland_01/intro_alyx_monitorsout.vcd"
+				onplayerdeath "1"
+				busyactor "1"
+
+				OnTrigger2 "relay_monitors_out,Trigger,,0,-1"
+				OnTrigger1 "destination_monitor_1,Disable,,0,-1"
+				OnStart "alyx,StartScripting,,0,-1"
+				OnTrigger4 "aisc_alyxfindclimb,Enable,,0.1,-1"
+				OnStart "follow.alyx,Deactivate,,0,-1"
+				OnTrigger4 "lcs_alyx_monitorsout,Pause,,0,-1"
+				OnTrigger5 "lcs_alyx_monitorsout,Pause,,0,-1"
+				// OnTrigger7 "timer_plug_nags,Enable,,0,-1" // handled by relay_plug
+				OnTrigger6 "relay_wire_setup,Trigger,,0,-1"
+				// OnTrigger7 "lcs_alyx_monitorsout,Pause,,0,-1" // ditto
+				OnTrigger7 "relay_plug,Trigger,,0,-1"
+				OnTrigger1 "light_emergency_turnoff,TurnOn,,0,-1"
+				OnTrigger8 "SS_alyx_scrapyard_down,BeginSequence,,0,-1"
+				OnTrigger9 "SS_cable_fix_begin,BeginSequence,,0,-1"
+				OnStart "trigger_alyxfollow,Disable,,0,-1"
+			}
+		}
+
+		create {classname "logic_auto"
+			values {spawnflags "1"
+				OnMapSpawn "trigger_plug_connect,AddOutput,OnTrigger relay_plug:Disable::0:-1,0,-1"} }
+
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_ep2_outland_01"} }
 	}

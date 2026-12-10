@@ -172,7 +172,7 @@ d2_prison_08
 			values {
 				edt_getbspmodelfor_targetname "trigger_tp_scene_start"
 				spawnflags "1"
-				OnTrigger "edt_spawns,SetCheckpoint,syn_spawn_player_3,0,-1"} }
+				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_3,0,-1"} }
 
 //Trav|Edt - add more combine
 		//edit {targetname "ambush_ar2_reinforcement_maker"
@@ -441,22 +441,13 @@ d2_prison_08
 				"OnStartTouch" "logic_door_comb_1_close,Trigger,,0,-1"
 
 				// activate checkpoint here
-				"OnTrigger" "edt_spawns,SetCheckpoint,syn_spawn_player_2,0,-1"//def 2.2
+				"OnTrigger" "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"//def 2.2
 //Trav|Edt - decrease teleport time to aviod players being crushed by door 
-				"OnTrigger" "edt_spawns,MovePlayers,syn_spawn_player_2,0.1,-1"//def 2.3
+				"OnTrigger" "syn_spawn_manager,MovePlayers,syn_spawn_player_2,0.1,-1"//def 2.3
 //Trav|Edt - teleport any bought turrets
 				OnTrigger "trav_turrets_teleport,Enable,,0,-1"
 				OnTrigger "trav_turrets_teleport,Disable,,2,-1"
 			}
-		}
-
-		// create checkpoint to activate after bigdoor has closed
-
-		"create"
-		{
-			"classname"	"info_spawn_manager"
-			"origin"	"0 0 0"
-			"values" { "targetname" "edt_spawns" }
 		}
 
 		// do not let the mossman door close
