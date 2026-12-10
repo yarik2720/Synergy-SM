@@ -229,10 +229,10 @@ d2_coast_10
 
 //Trav|Edt - Manage vehicles,checkpoint, and extra combine
 		create {classname "trigger_once"
-			origin "4773 -228 976"
+			origin "4760 -230 976"
 			values {
 				edt_getbspmodelfor_classname "trigger_once"
-				edt_getbspmodelfor_origin "4773 -228 976"
+				edt_getbspmodelfor_origin "4760 -230 976"
 				spawnflags "8"
 				filtername "jeep_filter"
 				//OnTrigger "trav_gtext_dropshipwarning,Display,,5,-1"

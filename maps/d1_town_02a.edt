@@ -41,10 +41,10 @@ d1_town_02a
 			values {IsVehicleMap "0" targetname "syn_global_settings"} }
 
 //--Checkpoints--
-		create {classname "trigger_once" origin "-7504 -304 -3344"
+		create {classname "trigger_once" origin "-7504 -358 -3344"
 			values {
 				edt_getbspmodelfor_classname "trigger_once"
-				edt_getbspmodelfor_origin "-7504 -304 -3344"
+				edt_getbspmodelfor_origin "-7504 -358 -3344"
 				spawnflags "1"
 				targetname "syn_checkpoint_5"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"

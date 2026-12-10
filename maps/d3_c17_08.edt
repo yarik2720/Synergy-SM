@@ -161,6 +161,39 @@ d3_c17_08
 		edit {targetname "platform_X_axis"
 			values {spawnflags "6291456"} }
 
+// Stop a lot of players sinking the platform, resulting in no one being able to reach the top.
+		create {classname "phys_lengthconstraint" origin "1325 464 420"
+			values {targetname "trav_platform_rope"
+				attach1 "platform_X_axis"
+				attach2 "platform_spring_z_axis"
+				attachpoint "1389 408 695"
+				addlength "12"
+				spawnflags "1"} }
+
+		create {classname "phys_lengthconstraint" origin "1525 464 423"
+			values {targetname "trav_platform_rope"
+				attach1 "platform_X_axis"
+				attach2 "platform_spring_z_axis"
+				attachpoint "1461 408 698"
+				addlength "12"
+				spawnflags "1"} }
+
+		create {classname "phys_lengthconstraint" origin "1525 256 423"
+			values {targetname "trav_platform_rope"
+				attach1 "platform_X_axis"
+				attach2 "platform_spring_z_axis"
+				attachpoint "1461 312 698"
+				addlength "12"
+				spawnflags "1"} }
+
+		create {classname "phys_lengthconstraint" origin "1325 256 420"
+			values {targetname "trav_platform_rope"
+				attach1 "platform_X_axis"
+				attach2 "platform_spring_z_axis"
+				attachpoint "1389 312 695"
+				addlength "12"
+				spawnflags "1"} }
+
 //Trav|Edt- prevent rails on phys vator from being picked up
 		edit {targetname "platform_rail_1"
 			values {spawnflags "512"} }

@@ -393,6 +393,15 @@ ep2_outland_07
 		delete { targetname "alyx_check_end_trigger" }
 		delete { targetname "alyx_check_trigger2" }
 
+		// Players are dropped standing inside cvehicle_barn1's physbox and it's unlocked when the scene ends.
+		// If a player does +use they will re-enter it which pulls every player back in.
+		// Make it non-solid (so it can't be +used) once players are out.
+		create { classname "logic_auto"
+			values { spawnflags "1"
+				OnMapSpawn "relay_drop_player,AddOutput,OnTrigger cvehicle_barn1:DisableCollision::0.5:-1,0,-1"
+			}
+		}
+
 		// activate checkpoint inside the barn
 
 		create { classname "trigger_once" origin "-9696 -9664 72"//-9760 -9680 72
