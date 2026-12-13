@@ -404,6 +404,13 @@ d2_coast_07
 			values {spawnflags "1"
 				OnMapSpawn "gunship_trigger_10,AddOutput,OnTrigger syn_antiskip_hurt:Disable::0:-1,0,-1"} }
 
+// Disable bridge damage and update the lamps after the gate opens on coast_08.
+		create {classname "logic_auto"
+			values {spawnflags "0"
+				globalstate "bridge_gate_open"
+				OnMapSpawn "syn_antiskip_hurt,Disable,,0,-1"
+				OnMapSpawn "gate_sprite,Color,255 165 0,0,-1"} }
+
 //If a NewGame starts on coast_08, Fix the return trip to this level
 		create {classname "logic_auto"
 			values {spawnflags "1"
