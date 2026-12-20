@@ -105,6 +105,7 @@ ep1_citadel_00
 			values {targetname "trav_intro_hud"
 				TimerType "1"
 				TimerText "WAITING FOR PLAYERS"
+				SkipWhenReady "1"
 				OnTimer "intro_fx_1,Activate,,0,-1"//LA1
 				OnTimer "pvc_intro,Enable,,0,-1"
 				OnTimer "fade_black_1_1,Fade,,0,-1"

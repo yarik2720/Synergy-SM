@@ -44,6 +44,7 @@ ep2_outland_01
 				targetname "syn_start_timer"
 				TimerType "1"
 				TimerText "STARTING GAME"
+				SkipWhenReady "1"
 				OnTimer "syn_logic_auto,Go,,0,-1"
 				OnTimer "timer_shake,Enable,,0,-1"
 				//OnTimer "syn_intro_fade_black,Kill,,0,-1"

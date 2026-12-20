@@ -54,6 +54,17 @@ ep2_outland_09
 			}
 		}
 
+		// Possible softlock if Rebel guy that opens the locked start door doesn't transition for some reason.
+		create
+		{
+			classname "logic_ensure_transitioned"
+			values
+			{
+				FindEntity "npc_citizen_opengate"
+				OnNotFound "syn_spawn_npc_citizen_opengate,ForceSpawn,,0,-1"
+			}
+		}
+
 //--Starting Items--
 		create {classname "info_player_equip"
 			values {

@@ -145,7 +145,7 @@ ep2_outland_12a
 
 		create { classname "logic_auto"
 			values {
-				"OnMapSpawn" "lcs_hangar,AddOutput,OnCompletion end_the_game:EndGame:5:-1,0,-1"
+				"OnMapSpawn" "lcs_hangar,AddOutput,OnCompletion end_the_game:EndGame::5:-1,0,-1"
 			}
 		}
 

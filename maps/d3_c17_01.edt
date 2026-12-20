@@ -65,6 +65,7 @@ d3_c17_01
 			values {targetname "syn_intro_hud_timer"
 				TimerType "1"
 				TimerText "WAITING FOR PLAYERS"
+				SkipWhenReady "1"
 				OnTimer "syn_intro_relay,Trigger,,0,-1"} }
 
 		create {classname "trigger_once"
