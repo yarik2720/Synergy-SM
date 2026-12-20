@@ -57,7 +57,7 @@ d1_trainstation_01
 
 		// Gman
 		create {classname "info_player_coop" origin "-14576 -14208 -1300"
-			values {angles "0 0 0" targetname "syn_spawn_player_1"} }
+			values {angles "0 0 0" targetname "syn_spawn_player_1" SpawnMode "2"} }
 			
 		//inside to the train
 		create 
@@ -89,6 +89,18 @@ d1_trainstation_01
 		
 		create {classname "env_zoom" values {targetname "zoomtodefault" Rate "1.0" fov "90" allplayers "1"} }
 
+		// Rebind the waiting camera when a player enters the G-Man spawn area.
+		create {classname "trigger_multiple" origin "-14576 -14208 -1236"
+			values {targetname "syn_intro_camera_refresh"
+				edt_getbspmodelfor_targetname "teleport"
+				spawnflags "1"
+				OnStartTouch "syn_intro_camera_rebind,Trigger,,0.1,-1"} }
+		// TODO: Eliminate the brief camera flicker for other players when a player joins or respawns.
+		create {classname "logic_relay"
+			values {targetname "syn_intro_camera_rebind"
+				OnTrigger "syn_intro_viewcontrol,Disable,,0,-1"
+				OnTrigger "syn_intro_viewcontrol,Enable,,0.02,-1"} }
+
 		//Trav|Edt - Start countdown when a player spawns
 		// TODO intro map management
 		create {classname "trigger_once"
@@ -107,8 +119,12 @@ d1_trainstation_01
 				TimerText "STARTING GAME"
 				SkipWhenReady "1"
 				//OnTimer "syn_intro_trigger_post_tempfix,Enable,,0,-1"
-				OnTimer "syn_logic_auto,Go,,0,-1"
-				OnTimer "fire_all,Trigger,,0,1"
+				OnTimer "syn_intro_camera_refresh,Kill,,0,1"
+				OnTimer "syn_intro_camera_rebind,Disable,,0,1"
+				OnTimer "syn_intro_camera_rebind,CancelPending,,0.02,1"
+				OnTimer "syn_intro_camera_rebind,Kill,,0.04,1"
+				OnTimer "syn_logic_auto,Go,,0.1,-1"
+				OnTimer "fire_all,Trigger,,0.1,1"
 				OnTimer "syn_vint_diff_cosmetic_ent_temp,ForceSpawn,,1,-1"
 			}
 		}

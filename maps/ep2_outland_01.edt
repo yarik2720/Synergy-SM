@@ -20,7 +20,7 @@ ep2_outland_01
 		edit {classname "logic_auto" origin "-528 -64 912" values {classname "syn_logic_auto"} }
 		edit {classname "logic_auto" origin "-56 32 410" values {classname "syn_logic_auto"} }
 
-		edit {targetname "camera_intro" values {spawnflags "148" origin "426 -1690 50" angles "-10 -65 0"} }
+		edit {targetname "camera_intro" values {spawnflags "156" origin "426 -1690 50" angles "-10 -65 0" interpolatepositiontoplayer "0"} }
 
 		//create {classname "env_fade"
 		//	values {
@@ -38,6 +38,64 @@ ep2_outland_01
 			}
 		}
 
+		// Rebind the existing camera when a player enters the spawn area.
+		create {classname "trigger_multiple" origin "-668 48 800"
+			values {targetname "syn_intro_camera_refresh"
+				edt_mins "-128 -96 -80"
+				edt_maxs "64 96 128"
+				spawnflags "1"
+				OnStartTouch "syn_intro_camera_rebind,Trigger,,0.1,-1"} }
+		// TODO: Eliminate the brief camera flicker for other players when a player joins or respawns.
+		create {classname "logic_relay"
+			values {targetname "syn_intro_camera_rebind"
+				OnTrigger "camera_intro,Disable,,0,-1"
+				OnTrigger "camera_intro,Enable,,0.02,-1"} }
+
+// Intro protection: respawned players must stay in the starting train.
+		create {classname "func_brush" origin "-600 64 760"
+			values {
+				edt_getbspmodelfor_targetname "clip_player_train"
+				targetname "syn_intro_block"
+				angles "90 0 0"
+				spawnflags "2"
+				Solidity "0"
+				StartDisabled "0"
+				rendermode "10"} }
+
+		// Catch players who leave the train through a gap or fall underneath it.
+		create {classname "trigger_teleport" origin "-570 64 320"
+			values {
+				edt_mins "-70 -512 -1100"
+				edt_maxs "512 512 700"
+				targetname "syn_intro_return"
+				target "syn_intro_return_dest"
+				spawnflags "1"} }
+		create {classname "trigger_teleport" origin "-850 64 320"
+			values {
+				edt_mins "-512 -512 -1100"
+				edt_maxs "280 512 340"
+				targetname "syn_intro_return"
+				target "syn_intro_return_dest"
+				spawnflags "1"} }
+		create {classname "info_teleport_destination" origin "-668 48 760"
+			values {targetname "syn_intro_return_dest" angles "0 0 0"} }
+
+		// Delay the original train events until the intro has finished.
+		edit {classname "trigger_once" origin "-623.55 57.97 775.43"
+			values {targetname "syn_intro_event_panel" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-428.26 57.97 646.52"
+			values {targetname "syn_intro_event_shake_1" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-388.47 -8.51 639.16"
+			values {targetname "syn_intro_event_shake_2" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-395.47 -8.51 643.16"
+			values {targetname "syn_intro_event_shake_3" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-368.93 57.97 593.92"
+			values {targetname "syn_intro_event_panel_2" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-250.43 57.97 522"
+			values {targetname "syn_intro_event_doors" StartDisabled "1"} }
+		edit {classname "trigger_once" origin "-47.55 51.97 367.05"
+			values {targetname "syn_intro_event_train" StartDisabled "1"} }
+
 // Countdown timer
 		create { classname "hud_timer"
 			values {
@@ -46,10 +104,19 @@ ep2_outland_01
 				TimerText "STARTING GAME"
 				SkipWhenReady "1"
 				OnTimer "syn_logic_auto,Go,,0,-1"
+				OnTimer "syn_intro_camera_refresh,Kill,,11.7,1"
+				OnTimer "syn_intro_camera_rebind,Disable,,11.7,1"
+				OnTimer "syn_intro_camera_rebind,CancelPending,,11.9,1"
+				OnTimer "syn_intro_camera_rebind,Kill,,11.95,1"
 				OnTimer "timer_shake,Enable,,0,-1"
 				//OnTimer "syn_intro_fade_black,Kill,,0,-1"
 				OnTimer "syn_equip_start,Enable,,12,-1"
 				OnTimer "syn_equip_start,EquipAllPlayers,,12.1,-1"
+				OnTimer "syn_intro_event_*,Enable,,12.5,1"
+				OnTimer "syn_intro_checkpoint,Enable,,12.5,1"
+				OnTimer "syn_intro_block,Kill,,12.5,1"
+				OnTimer "syn_intro_return,Kill,,12.5,1"
+				OnTimer "syn_spawn_player_1,SetSpawnModeDynamic,,12.5,1"
 			}
 		}
 
@@ -85,7 +152,7 @@ ep2_outland_01
 			values {targetname "syn_spawn_manager"} }
 //Intro
 		create {classname "info_player_coop" origin "-668 48 760"
-			values {angles "0 0 0" targetname "syn_spawn_player_1"} }
+			values {angles "0 0 0" targetname "syn_spawn_player_1" SpawnMode "2"} }
 //2nd Train (fall)
 		create {classname "info_player_coop" origin "487.42 23.31 -54.13"
 			values {angles "0 -10 0" targetname "syn_spawn_player_2" StartDisabled "1"} }
@@ -106,6 +173,7 @@ ep2_outland_01
 //2nd Train (fall)
 		create {classname "trigger_once" origin "-47.55 51.97 367.05"
 			values {model "*65"
+				targetname "syn_intro_checkpoint" StartDisabled "1"
 				spawnflags "1"
 				OnTrigger "syn_spawn_manager,SetCheckPoint,syn_spawn_player_2,0,-1"
 				OnTrigger "syn_spawn_manager,MovePlayers,,0.1,-1"} }
