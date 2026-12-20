@@ -105,6 +105,7 @@ d1_trainstation_01
 				targetname "syn_start_timer"
 				TimerType "1"
 				TimerText "STARTING GAME"
+				SkipWhenReady "1"
 				//OnTimer "syn_intro_trigger_post_tempfix,Enable,,0,-1"
 				OnTimer "syn_logic_auto,Go,,0,-1"
 				OnTimer "fire_all,Trigger,,0,1"

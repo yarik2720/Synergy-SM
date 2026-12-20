@@ -69,7 +69,7 @@ ep2_outland_11
 				//OnMapSpawn "npc_kleiner,SetDamageFilter,syn_dfilter_null,10,-1"
 				//OnMapSpawn "npc_eli,SetDamageFilter,syn_dfilter_null,10,-1"
 				//OnMapSpawn "npc_dog,SetDamageFilter,syn_dfilter_null,10,-1"
-				OnMapSpawn "npc_*,AddOutput,invulnerable,0,-1"
+				OnMapSpawn "npc_*,AddOutput,invulnerable 1,0,-1"
 				//OnMapSpawn "npc_*,SetDamageFilter,syn_dfilter_null,10,-1"
 				} }
 

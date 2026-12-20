@@ -77,9 +77,6 @@ d3_breen_01
 		//edit {targetname "trigger_sceneStart" values {spawnflags "0"} }
 
 //Trav|Edt - teleport players when someone reachs the top
-//Trav|Edt wtf no ps_manager??? nammed syn_spawn_manager instead...
-		//create {classname "info_spawn_manager" values {targetname "PS_Manager"} }
-
 		create {classname "trigger_once"
 			origin "-640 -464 1424"//-640 -368 1424 not in same spot origin //-640 -472 1424 nvm use reg
 			values {
@@ -176,8 +173,8 @@ d3_breen_01
 				"OnMapSpawn" "ss_soldier_standingUnarmed,BeginSequence,,0.5,-1"
 
 				// make this happen so players dont get left out
-				"OnMapSpawn" "PS_Manager,SetCheckpoint,MPVS_SPAWN,0,-1"
-				"OnMapSpawn" "PS_Manager,TeleportPlayers,MPVS_SPAWN_TP,1,-1"
+				"OnMapSpawn" "syn_spawn_manager,SetCheckpoint,syn_spawn_player_1,0,-1"
+				"OnMapSpawn" "syn_spawn_manager,TeleportPlayers,MPVS_SPAWN_TP,1,-1"
 			}
 		}
 
@@ -227,7 +224,6 @@ d3_breen_01
 				"OnTrigger" "pod,ExitVehicle,,0.75,-1"
 
 				"OnTrigger" "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0.5,-1"
-				"OnTrigger" "MPVS_SPAWN,Kill,,0.48,-1"
 			}
 		}
 

@@ -195,7 +195,7 @@ ep2_outland_12a
 			values
 			{
 				// Comment out this to see the credits all the way through
-				"OnMapSpawn" "lcs_hangar,AddOutput,OnCompletion end_the_game:EndGame:15:-1,0,-1"
+				"OnMapSpawn" "lcs_hangar,AddOutput,OnCompletion end_the_game:EndGame::15:-1,0,-1"
 				
 				"OnMapSpawn" "credits,AddOutput,OnCreditsDone end_the_game:EndGame::2:-1,0,-1"
 			}

@@ -11,6 +11,7 @@ d2_prison_05
 	entity
 	{
 //--Setup--
+		delete {classname "logic_auto" origin "1367.66 915.948 412.988"}
 		edit {classname "func_areaportal" values {targetname "syn_disabledPortal" StartOpen "1"} }
 
 //Prevent Backtracking

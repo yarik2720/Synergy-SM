@@ -9,7 +9,6 @@ d2_coast_08
 	entity {
 //--Setup--
 		//delete {classname "logic_auto" origin "-6389 9736 1649"}//Pre-2010: -6388.92 4616.12 1648.88
-		delete {targetname "jeep_fall_trigger"}
 		edit {classname "func_areaportal" values {targetname "disabledPortal" StartOpen "1"} }
 		edit {classname "func_areaportalwindow" values {targetname "DisabledPortalWindow"} }// FadeStartDist "1000" FadeDist "1500"
 		edit {targetname "bridge_occluder_01" values {targetname "syn_bridge_occluder_01" StartActive "0"} }
@@ -177,12 +176,6 @@ d2_coast_08
 			values {spawnflags "1"
 				OnMapSpawn "npc_turret_floor,AddOutput,OnTipped !self:SelfDestruct::0:-1,0,-1"} }//DepleteAmmo
 
-//Trav|Edt close coast08 trainsision door
-		create {classname "logic_auto"
-			values {spawnflags "1"
-				OnMapSpawn "bridge_door_1,Close,,2,-1"
-				OnMapSpawn "bridge_door_1,Lock,,2.1,-1"} }
-
 //Trav|Edt make fog controller static (hotfix)
 		//edit {targetname "fog" values {targetname "trav_fog"} }
 
@@ -198,7 +191,6 @@ d2_coast_08
 
 		delete {classname "trigger_multiple" origin "2946 -3604 1982"}//wtf 176 192 202
 		edit {classname "trigger_multiple" origin "3328 4544 1600" values {classname "trigger_once"} }
-		delete {classname "trigger_multiple" origin "3328 4736 1600"}
 
 		create {classname "trigger_multiple"
 			origin "2946 -3604 1982"
@@ -326,9 +318,11 @@ d2_coast_08
 				TemplateName "syn_vint_trav_combine2"} }
 
 //Trav|Edt - teleporter for stragglers
-		create { classname "trigger_teleport" origin "3456 3520 2096"
+		// Covers the whole bridge, from short of the start changelevel (y 5184) to short of the button room.
+		create { classname "trigger_teleport" origin "3328 1000 1650"
 			values {
-				edt_getbspmodelfor_targetname "jeep_fall_trigger"
+				edt_mins "-512 -4000 -650"
+				edt_maxs "512 4000 650"
 				spawnflags "1"
 				StartDisabled "1"
 				targetname "syn_mplrs_stragglers"
@@ -348,7 +342,6 @@ d2_coast_08
 				OnTrigger "syn_antirush_coop,Enable,,60,-1"//120delay
 				OnTrigger "syn_wall_return,Kill,,60,1"//added these here for hotfix for antirush compatibility
 				OnTrigger "syn_wall_return_light,Kill,,60,1"
-				OnTrigger "bridge_door_1,UnLock,,0,-1"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_1,0,1"
 				OnTrigger "ReturnBridgeMap,Enable,,8,-1"
 				//OnTrigger "trav_turret_LOS_window,Disable,,1,-1"

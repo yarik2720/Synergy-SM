@@ -323,22 +323,20 @@ d2_coast_09
 				fogcolor "140 157 176"
 				fogcolor2 "255 255 255"} }
 
-		delete {classname "trigger_multiple" origin "-6400 6048 608"}//inner
-		delete {classname "trigger_multiple" origin "-6400 5664 608"}//outer
+		delete {targetname "trigger_fogfade_tunnel"}//inner
+		delete {targetname "trigger_fogfade_exterior"}//outer
 //inner
 		create {classname "trigger_multiple"
-			origin "-6400 6048 608"
+			origin "-6875.71 7162.3 608"
 			values {
-				edt_getbspmodelfor_classname "trigger_multiple"
-				edt_getbspmodelfor_origin "-6400 6048 608"
+				edt_getbspmodelfor_targetname "trigger_fogfade_tunnel"
 				spawnflags "1"
 				OnStartTouch "!activator,SetFogController,fog,0,-1"} }
 //outer
 		create {classname "trigger_multiple"
-			origin "-6400 5664 608"
+			origin "-6480 6496 608"
 			values {
-				edt_getbspmodelfor_classname "trigger_multiple"
-				edt_getbspmodelfor_origin "-6400 5664 608"
+				edt_getbspmodelfor_targetname "trigger_fogfade_exterior"
 				spawnflags "1"
 				OnStartTouch "!activator,SetFogController,trav_fog_outside,0,-1"
 //Balimbanana add spawnflag assignment to fog controller for new spawning players
@@ -348,11 +346,10 @@ d2_coast_09
 				OnTrigger "syn_moreplayerssecond,CheckSkill,,0,1"} }
 				
 			create {classname "trigger_once"
-			origin "-6400 5664 608"
+			origin "-6480 6496 608"
 			values {
 				//model "*229"
-				edt_getbspmodelfor_classname "trigger_multiple"
-				edt_getbspmodelfor_origin "-6400 5664 608"
+				edt_getbspmodelfor_targetname "trigger_fogfade_exterior"
 				spawnflags "1"
 				OnTrigger "syn_autosave,Save,,1,-1"} }
 
