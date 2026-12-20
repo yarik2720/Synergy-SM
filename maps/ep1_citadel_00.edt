@@ -94,6 +94,19 @@ ep1_citadel_00
 		}
 
 //Trav|Edt - Delay intro (wait for players to load) and allow all players to view dog scene
+		// Waiting camera overlooking the Citadel.
+		create {classname "point_viewcontrol" origin "-7434.744141 5234.328125 159.417999"
+			values {targetname "syn_intro_viewcontrol"
+				spawnflags "156"
+				angles "-70.651077 -11.869326 0.000000"
+				interpolatepositiontoplayer "0"} }
+
+		// TODO: Eliminate the brief camera flicker for other players when a player joins or respawns.
+		create {classname "logic_relay"
+			values {targetname "syn_intro_camera_rebind"
+				OnTrigger "syn_intro_viewcontrol,Disable,,0,-1"
+				OnTrigger "syn_intro_viewcontrol,Enable,,0.02,-1"} }
+
 		delete {classname "logic_auto" origin "3832 -6136 -1000"}
 		delete {targetname "lrelay_trains_debris"}//!10
 		delete {targetname "hurtme"}
@@ -106,7 +119,8 @@ ep1_citadel_00
 				spawnflags "1"
 				targetname "trav_intro_trigger"
 				OnTrigger "syn_hudtimer,Start,45,0,1"
-				OnTrigger "viewcontrol_black,Enable,,0.1,1"//point_viewcontrol_01
+				OnTrigger "syn_intro_viewcontrol,Enable,,0.1,1"
+				OnStartTouch "syn_intro_camera_rebind,Trigger,,1.2,-1"
 				//OnEndTouch "!activator,SetHealth,47,5,-1"
 				OnTrigger "syntpvehicletospark,Teleport,,1,1"
 				OnTrigger "vehicle_blackout,EnterVehicleImmediate,,1,-1"//force all players into vehicle to avoid mysterious stuff
@@ -152,7 +166,12 @@ ep1_citadel_00
 				TimerText "WAITING FOR PLAYERS"
 				SkipWhenReady "1"
 				OnTimer "intro_fx_1,Activate,,0,-1"//LA1
-				OnTimer "pvc_intro,Enable,,0,-1"
+				OnTimer "syn_intro_camera_rebind,Disable,,0,1"
+				OnTimer "syn_intro_camera_rebind,CancelPending,,0,1"
+				OnTimer "syn_intro_camera_rebind,Kill,,0.02,1"
+				OnTimer "syn_intro_viewcontrol,Disable,,0.05,1"
+				OnTimer "syn_intro_viewcontrol,Kill,,0.08,1"
+				OnTimer "pvc_intro,Enable,,0.1,-1"
 				OnTimer "fade_black_1_1,Fade,,0,-1"
 				OnTimer "intro_fx_1,SetBlendMode,7,0.01,-1"
 				OnTimer "zoom_to_fov_180_snap,Zoom,,0.1,-1"
