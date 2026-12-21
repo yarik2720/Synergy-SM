@@ -8,6 +8,7 @@ Synergy Mod Map Fixes — a project for adapting Half-Life 2 and Episodes maps f
 ```
 Synergy-SM/
 ├── README.md          # Documentation (installation, changes)
+├── EDT_CHANGES.md     # Current cumulative EDT differences against official Synergy
 ├── .gitignore         # Excludes fgd/ and maps_sources/ from repository
 ├── fgd/               # FGD files for map editor (references)
 │   ├── base.fgd       # Source Engine base classes
@@ -40,6 +41,7 @@ Synergy-SM/
 6. Bring only newly added or touched EDT blocks toward the project style used nearby in that file.
 7. Write EDT comments in English.
 8. Use semantic `targetname` values for created entities, preferably with the `syn_` prefix when the entity is part of the cooperative fix logic.
+9. Whenever an EDT is added, edited, removed, or merged from official Synergy, update `EDT_CHANGES.md` as part of the same change. Compare the resulting files (including local edits) directly against the `official` branch using `git diff official -- maps/*.edt`. Maintain the English map-by-map summary of cumulative fixes, additions and removals, dropping changes that are reverted or integrated upstream. Refresh shared changes, file coverage and the official baseline revision when applicable. Maintain relative links to EDTs, original-file links for omitted maps, and searchable entity names or distinctive selectors for the relevant changes. Distinguish active configuration, inactive/commented changes and known runtime limitations.
 
 ## EDT File Format
 

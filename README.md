@@ -15,6 +15,9 @@
 - Simply place folders with files in `synergy` directory, for example: `Steam\steamapps\common\Synergy\synergy\`
 
 ## Changes
+
+For the current map-by-map differences against the official Synergy EDTs, see [EDT changes](EDT_CHANGES.md).
+
 > All files were imported from Synergy version 56.16 and here is changes:
 
 - Changes over all maps (or almost all):
