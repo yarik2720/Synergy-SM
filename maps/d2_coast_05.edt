@@ -52,7 +52,7 @@ d2_coast_05
 			} }
 
 		create {classname "info_player_equip"
-			values {targetname "syn_newweapon" StartDisabled "1" weapon_crossbow "1" ammo_crossbow "4"} }
+			values {targetname "syn_newweapon" StartDisabled "1" weapon_crossbow "1" ammo_xbowbolt "4"} }
 
 //--Spawns--
 		create {classname "info_spawn_manager"
@@ -398,8 +398,6 @@ d2_coast_05
 				"OnBreak" "logic_gate_shutdown,Trigger,,0,-1"
 			}
 		}
-
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d2_coast_05"} }

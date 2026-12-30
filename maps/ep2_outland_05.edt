@@ -11,8 +11,8 @@ ep2_outland_05
 
 // Community Hotfixes
 	// Fix alyx getting stuck -KillerB
-	delete {classname "scripted sequence" targetname "ss_alyx_wait_01"}
-	delete {classname "scripted sequence" targetname "ss_alyx_wait_02"}
+	delete {targetname "ss_alyx_wait_01"}
+	delete {targetname "ss_alyx_wait_02"}
 
 //--Setup--
 		delete {targetname "spawnitems"}

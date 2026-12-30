@@ -238,12 +238,7 @@ d1_town_01a
 		//	"values" { "goalent" "player" }
 		//}
 
-		"edit"
-		{
-			"classname"	"aiscripted_schedule"
-			"targetname"	"alley_wall_crab_aiss_1"
-			"values" { "goalent" "alley_wall_crab_path_1" }
-		} 						
+		// Don't edit these by classname and targetname: either one matches, so it changes every aiscripted_schedule in the map
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d1_town_01a"} }

@@ -11,7 +11,7 @@ d1_trainstation_05
 		edit {targetname "lamarr_break_grate_1" values {spawnflags "36865"} }
 
 		//Trav|Edt - make viewcontrol_ickycam fo all players
-		edit {targetname "viewcontrol_ickycam" values {edt_spawnflags "164"} }
+		edit {targetname "viewcontrol_ickycam" values {edt_addspawnflags "164"} }
 
 		//Trav|Edt - prevent end transition door from closing on other players
 		delete {classname "trigger_multiple" origin "-10592 -3868 448"}
@@ -258,7 +258,7 @@ d1_trainstation_05
 				PlayerValue "100"
 				OnPlayersIn "syn_lab_door_clip,Close,,0,1"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_3,0,1"
-				OnTrigger "trav_teleport_waste2_trig,Enable,,0,1"
+				OnTrigger "syn_vint_trav_teleport_waste2_trig,Enable,,0,1"
 				OnPlayersIn "lab_door,Close,,0,1"
 				OnPlayersIn "!self,Disable,,1,-1"} }
 

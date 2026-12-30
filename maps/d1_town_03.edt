@@ -181,9 +181,6 @@ d1_town_03
 			values {MaxLiveChildren "2"
 				MaxNPCCount "3"} }
 
-//Trav|Edt - Move changelevel trigger back a bit (no workie?)
-		edit {classname "trigger_changelevel" origin "-3760 -36 -3396" values {origin "-3760 -4 -3396"} }
-
 //Trav|Edt add antirush at endlevel
 		create {classname "trigger_coop"
 			origin "-4704 -144 -3072"//-4552 -168 -3136

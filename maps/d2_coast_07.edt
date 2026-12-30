@@ -702,7 +702,7 @@ d2_coast_07
 
 
 
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
+		edit { targetname "antspawner" values { "spawntarget" "!rndplayer" } }
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d2_coast_07"} }

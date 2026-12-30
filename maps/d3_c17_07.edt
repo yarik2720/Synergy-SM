@@ -383,7 +383,7 @@ d3_c17_07
 				OnHitMax "trav_teleport_alyx_gate,Teleport,,0,-1"//remove delay 4.9
 				OnHitMax "trav_teleport_turret_gate,Teleport,,0,-1"//4.9
 				OnHitMax "balcony_cop1_maker,Disable,,0,-1"
-				OnHitMax "npc_mectopolice,Kill,,0,-1"
+				OnHitMax "npc_metropolice,Kill,,0,-1"
 				OnHitMax "npc_manhack,Kill,,0,-1"
 			}
 		}

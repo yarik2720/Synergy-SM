@@ -229,15 +229,17 @@ d1_canals_01a
 
 //Trav|Edt - Add extra barrles
 		create {classname "prop_physics"
-			origin "-3108 7904 10" spawnflags "2"//nophysdamage
-			values {model "models/props_c17/oildrum001_explosive.mdl"
+			origin "-3108 7904 10"
+			values {spawnflags "2"//nophysdamage
+				model "models/props_c17/oildrum001_explosive.mdl"
 				targetname "syn_vint"
 				fademaxdist "5000"
 				fademindist "2000"} }
 
 		create {classname "prop_physics"
-			origin "-3024 7848 10" spawnflags "2"
-			values {model "models/props_c17/oildrum001_explosive.mdl"
+			origin "-3024 7848 10"
+			values {spawnflags "2"
+				model "models/props_c17/oildrum001_explosive.mdl"
 				targetname "syn_vint"
 				fademaxdist "5000"
 				fademindist "2000"} }

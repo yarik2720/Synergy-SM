@@ -179,11 +179,6 @@ d1_town_01
 				//OnStartTouch "hallfire_1_trap_1_fire_microphone,AddOutput,targetname syn_hallfire_1_trap_1_fire_microphone,0.01,-1"//Prevent being Enabled by wheel
 				//OnEndTouchAll "syn_hallfire_1_trap_1_fire_microphone,AddOutput,targetname hallfire_1_trap_1_fire_microphone,0,-1"
 				} }
-//TODO: What was this for?
-		create {classname "logic_auto"
-			values {spawnflags "1"
-				OnMapSpawn "hallfire_1_trap_1_flamejet_wheel_1,OnClose,,0,-1"} }
-
 		//do not let the doors close on players
 		delete {targetname "trigger_close_gates"}
 		//block the gap in the railing //Trav - wut?
@@ -425,12 +420,7 @@ d1_town_01
 		//	"values" { "goalent" "player" }
 		//}
 
-		"edit"
-		{
-			"classname"	"aiscripted_schedule"
-			"targetname"	"corridor_zombie_2_aiss_1"
-			"values" { "goalent" "corridor_zombie_2_aiss_1" }
-		} 						
+		// Don't edit these by classname and targetname: either one matches, so it changes every aiscripted_schedule in the map
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d1_town_01"} }

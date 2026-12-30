@@ -71,7 +71,8 @@ d3_c17_13
 		"create" { "classname" "info_intermission" "origin" "5030.713379 1261.108276 187.134674" "values" { "angles" "0 -40 0" } }
 
 //Trav|Edt - allow striders to stomp on players
-		edit {targetname "strider1" values {spawnflags "68868"} }
+		// OnDeath replaces the map's first one (allstridersdead_counter), syn_strider1_death fires it instead
+		edit {targetname "strider1" values {spawnflags "68868" OnDeath "syn_strider1_death,Trigger,,0,1"} }
 		edit {targetname "strider2" values {spawnflags "65924"} }
 		edit {targetname "strider3" values {spawnflags "65796"} }
 
@@ -109,6 +110,45 @@ d3_c17_13
 				edt_getbspmodelfor_origin "8386 1024 -250"
 				spawnflags "1"
 				OnTrigger "syn_spawn_manager,MovePlayers,,0,-1"} }
+
+// Fix softlock when strider1 dies before it shoots the two walls players need opened to progress.
+// Only strider1 can break them, and the map stops respawning it around here. Break them without it if it's dead,
+// or if it hasn't done it 120 seconds after strider1_bigdestroy2_trigger (normally takes about 60).
+		//Remove on fire, so the walls don't explode again if strider1 shoots them later
+		edit {targetname "bigdestroy1_relay" values {spawnflags "1"} }
+		edit {targetname "bigdestroy2_relay" values {spawnflags "1"} }
+
+		create {classname "logic_auto"
+			values {spawnflags "1"
+				OnMapSpawn "strider1_bigdestroy2_trigger,AddOutput,OnTrigger syn_bigdestroy_start:Trigger::0:1,0,-1"
+				OnMapSpawn "strider1_maker*,AddOutput,OnSpawnNPC syn_strider1_is_dead:Disable::0:-1,0,-1"} }
+
+		create {classname "logic_relay"
+			values {targetname "syn_strider1_death"
+				spawnflags "2"
+				OnTrigger "allstridersdead_counter,Add,1,0,-1"
+				OnTrigger "syn_strider1_is_dead,Enable,,0,-1"
+				OnTrigger "syn_bigdestroy_failsafe,Trigger,,0,-1"} }
+
+		//Enabled while strider1 is dead
+		create {classname "logic_relay"
+			values {targetname "syn_strider1_is_dead"
+				StartDisabled "1"
+				OnTrigger "syn_bigdestroy_failsafe,Trigger,,0,-1"} }
+
+		create {classname "logic_relay"
+			values {targetname "syn_bigdestroy_start"
+				spawnflags "1"
+				OnTrigger "syn_bigdestroy_failsafe,Enable,,0,-1"
+				OnTrigger "syn_strider1_is_dead,Trigger,,0.1,-1"
+				OnTrigger "syn_bigdestroy_failsafe,Trigger,,120,-1"} }
+
+		create {classname "logic_relay"
+			values {targetname "syn_bigdestroy_failsafe"
+				StartDisabled "1"
+				spawnflags "1"
+				OnTrigger "bigdestroy1_relay,Trigger,,3,-1"
+				OnTrigger "bigdestroy2_relay,Trigger,,8,-1"} }
 
 //End of Trav|Edt
 //Trav|EDt - no reason to start these automaticallyz

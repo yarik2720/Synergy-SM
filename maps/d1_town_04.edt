@@ -133,17 +133,17 @@ d1_town_04
 //
 //		create {classname "trigger_once"
 //			origin "1920 -260 -5035.5"
-			values {
-				edt_getbspmodelfor_classname "trigger_multiple"
-				edt_getbspmodelfor_origin "-8 -1688 -5028.73"
+//			values {
+//				edt_getbspmodelfor_classname "trigger_multiple"
+//				edt_getbspmodelfor_origin "-8 -1688 -5028.73"
 //				spawnflags "1"
 //				OnTrigger "syn_vint_trav_ss_gman1,BeginSequence,-1,0,-1"} }
 //
 //		create {classname "trigger_push"
 //			origin "1920 508 -5035.5"
-			values {
-				edt_getbspmodelfor_classname "trigger_multiple"
-				edt_getbspmodelfor_origin "-8 -1688 -5028.73"
+//			values {
+//				edt_getbspmodelfor_classname "trigger_multiple"
+//				edt_getbspmodelfor_origin "-8 -1688 -5028.73"
 //				spawnflags "1"
 //				targetname "syn_vint_trav_gman_pusher"
 //				pushdir "0 270 0"

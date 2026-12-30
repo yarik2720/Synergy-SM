@@ -460,7 +460,7 @@ d1_canals_01
 				MaxNPCCount "1"
 				SpawnFrequency "1"
 				StartDisabled "1"
-				TemplateName "trav_cops" } }
+				TemplateName "syn_vint_extracops_trav2" } }
 
 		create {classname "aiscripted_schedule"
 			values {spawnflags "4"

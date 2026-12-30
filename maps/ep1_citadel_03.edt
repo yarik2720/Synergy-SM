@@ -82,8 +82,7 @@ ep1_citadel_03
 		// this prevents a player trap from occuring after the core arms are lowered
 		create { classname "trigger_once" origin "3080 12666.6 5613.5"
 			values { "model" "*206" "spawnflags" "1" "StartDisabled" "0"
-				OnTrigger "checkpoint-syn_spawn_player_6,enable,,0,-1"
-				OnTrigger "syn_spawn_manager,SetCheckpoint,checkpoint-syn_spawn_player_6,0,-1"
+				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_6,0,-1"
 				OnTrigger "syn_spawn_player_3,disable,,0,-1"
 				//OnTrigger "syn_spawn_manager,MovePlayers,,0.1,-1"
 				OnTrigger "syn_spawn_player_3,kill,,0.1,-1"

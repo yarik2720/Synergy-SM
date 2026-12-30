@@ -148,7 +148,7 @@ ep2_outland_06
 				OnTrigger "trav_autosave,save,,1,-1"
 				OnTrigger "autosave,Kill,,0,-1"
 				OnTrigger "autoSave_00,Kill,,0,-1"
-				OnTrigger "syn_spawn_manager,SetCheckpoint,trav_checkpoint_jeep,0,-1"} }
+				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_4,0,-1"} }
 //save after all cars are off (incase of fail)
 		create {classname "logic_relay"
 			values {targetname "relay_bridge_down_normal"

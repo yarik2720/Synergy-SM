@@ -96,7 +96,7 @@ ep2_outland_10a
 				OnNewGame "brain_spawner,Kill,,0,-1"
 				OnNewGame "strider_brain,Kill,,0,-1"
 				OnNewGame "dog_template,AddOutput,OnEntitySpawned syn_new_gnome_spawner:SetParent:dog:0.1:-1,0,-1"
-				OnNewGame "dog_template,AddOutput,OnEntitySpawned syn_new_gnome_spawner:SetParentSetParentAttachment:bigPhys_attachment:0.2:-1,0,-1"
+				OnNewGame "dog_template,AddOutput,OnEntitySpawned syn_new_gnome_spawner:SetParentAttachment:bigPhys_attachment:0.2:-1,0,-1"
 				OnNewGame "strider_wakeup,AddOutput,OnScriptEvent03 syn_new_gnome_spawner:ForceSpawn::0:-1,0,-1"} }
 
 			create {classname "point_template" origin "1447 -1409 -1409"

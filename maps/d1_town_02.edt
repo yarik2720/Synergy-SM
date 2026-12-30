@@ -507,13 +507,11 @@ d1_town_02
 
 		create {classname "info_node_climb"
 			origin "-4120 1176 -3000"
-			values {angles "0 90 0"
-				nodeid "781"} }
+			values {angles "0 90 0"} }
 
 		create {classname "info_node_climb"
 			origin "-4120 1176 -3264"
-			values {angles "0 90 0"
-				nodeid "782"} }
+			values {angles "0 90 0"} }
 
 //Trav|Edt - prevent hatch from closing
 		//edit {classname "trigger_multiple"
@@ -536,24 +534,20 @@ d1_town_02
 //Trav|Edt - allow zombies to get up via player way (requires regen of new .AIN)
 		create {classname "info_node_climb"
 			origin "-4352 1480 -3128"
-			values {angles "0 270 0"
-				nodeid "783"} }
+			values {angles "0 270 0"} }
 
 		create {classname "info_node_climb"
 			origin "-4352 1480 -3000"
-			values {angles "0 270 0"
-				nodeid "784"} }
+			values {angles "0 270 0"} }
 
 //also on return latter
 		create {classname "info_node_climb"
 			origin "-3680 312 -3452"
-			values {angles "0 90 0"
-				nodeid "785"} }
+			values {angles "0 90 0"} }
 
 		create {classname "info_node_climb"
 			origin "-3680 312 -3324"
-			values {angles "0 90 0"
-				nodeid "786"} }
+			values {angles "0 90 0"} }
 
 //Trav|Edt - prevent fence walking
 		create {classname "func_brush"

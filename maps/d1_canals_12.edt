@@ -105,7 +105,6 @@ d1_canals_12
 				edt_getbspmodelfor_classname "trigger_once"
 				edt_getbspmodelfor_origin "-3552 4352 384"
 				spawnflags "1"
-				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"
 				OnTrigger "syn_vehiclespawn_2,EnableOnly,,0,-1"} }
 
 		create {classname "trigger_once" origin "-960 -256 352"
@@ -113,7 +112,6 @@ d1_canals_12
 				edt_getbspmodelfor_classname "trigger_once"
 				edt_getbspmodelfor_origin "-960 -256 352"
 				spawnflags "1"
-				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_3,0,-1"
 				OnTrigger "syn_vehiclespawn_3,EnableOnly,,0,-1"} }
 
 //--Exploits--
@@ -193,6 +191,21 @@ d1_canals_12
 				OnPlayersIn "syn_antirush_light,Kill,,0,1"
 				OnPlayersIn "syn_antirush_push,Disable,,0,1"
 				OnPlayersIn "!self,Disable,,1,1"} }
+
+		create {classname "game_text"
+			values {spawnflags "0"
+				targetname "syn_antirush_text"
+				message "Need More Players to Continue. . ."
+				channel "0"
+				effect "2"
+				x "-1"
+				y "0.85"
+				color "100 100 100"
+				color2 "240 110 0"
+				fadein "0.03"
+				fadeout "1.25"
+				holdtime "2"
+				fxtime "0.25"} }
 
 		create {classname "prop_dynamic" origin "2431.99 -8032 96"
 			values {model "models/synergy/tools/syn_transition.mdl"

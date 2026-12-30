@@ -66,9 +66,8 @@ d3_citadel_02
 			//	"OnNewGame" "global_newgame_template_local_items,ForceSpawn,,0.1,1"
 			//	"OnNewGame" "global_newgame_template_base_items,ForceSpawn,,0,1"
 
-				// when the map starts, set the checkpoint
+				// when the map starts, move everyone
 				// so no one is left behind
-				"OnMapSpawn" "syn_spawn_manager,SetCheckpoint,MPVS_SPAWN,0,1"
 				"OnMapSpawn" "syn_spawn_manager,TeleportPlayers,MPVS_SPAWN_TP,0.1,1"
 			}
 		}

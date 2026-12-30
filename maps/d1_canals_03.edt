@@ -388,7 +388,7 @@ d1_canals_03
 				angles "0 90 0"
 				targetname	"syn_vint_ss_trav2"
 				m_fMoveTo	"1"
-				OnEndSequence "syn_vinttrav,Kill,,0,-1"} }
+				OnEndSequence "syn_vint_trav,Kill,,0,-1"} }
 
 		create {classname "trigger_once"
 			origin "-1574 672 -832"

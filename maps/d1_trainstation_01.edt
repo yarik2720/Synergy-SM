@@ -32,8 +32,6 @@ d1_trainstation_01
 				OnMapSpawn "syn_barney_door_2,AddOutput,OnBlockedClosing !self:Close::1:-1,0,-1"
 				OnMapSpawn "security_intro_01,AddOutput,OnTrigger1 syn_barney_door_2:UnLock::0:-1,0,-1"
 				OnMapSpawn "security_intro_01,AddOutput,OnTrigger1 syn_barney_door_2:Open::1:-1,0,-1"
-				OnMapSpawn "introom_door_1,AddOutput,OnTrigger1 syn_barney_door_2:Close::1:-1,0,-1"
-				OnMapSpawn "introom_door_1,AddOutput,OnTrigger1 syn_barney_door_2:Lock::1:.1-1,0,-1"
 				// storage room
 				OnMapSpawn "trigger_storage_close_door_1,AddOutput,target syn_barneyroom_wait_target2,0,-1"
 				OnMapSpawn "trigger_storage_close_door_1,AddOutput,OnPlayersIn !self:TeleportPlayersNotTouching::0:1,0,-1"
@@ -387,7 +385,6 @@ d1_trainstation_01
 				OnPlayersIn "security_04,Start,,0,-1"
 				OnPlayersIn "barney_room_blocker_2,Enable,,0,-1"
 				OnPlayersIn "logic_BarneyExitNag,CancelPending,,0,-1"
-				OnPlayersIn "security_04,Disable,,0.1,-1"
 			}
 		}
 		delete {targetname "trigger_storage_close_door_1"}
@@ -426,7 +423,6 @@ d1_trainstation_01
 				target "syn_barneyroom_teleport_target"
 				PlayerValue "50"
 				OnTrigger "!self,TeleportPlayersNotTouching,,15,1"
-				OnTrigger "barney_room_blocker,Enable,,15,1"
 				OnTrigger "syn_barney_door_2,UnLock,,15,1"
 				OnTrigger "syn_barney_door_2,Close,,15.1,1"
 				OnTrigger "syn_barney_door_2,Lock,,16,1"

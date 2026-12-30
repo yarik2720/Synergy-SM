@@ -98,7 +98,7 @@ d2_coast_01
 				OnHard "antlion_spawner,SetPoolRegenAmount,8,6,-1"
 				OnHard "antlion_spawner,SetMaxPool,16,6,-1"} }
 //for OnEasy
-		edit {targetname "antlion_spawner" values {pool_regen_amount "4" pool_max "8" MaxLiveChildren "6"} }//3,5,4
+		edit {targetname "antlion_spawner" values {spawntarget "!rndplayer" pool_regen_amount "4" pool_max "8" MaxLiveChildren "6"} }//3,5,4
 
 //**Vintage Management
 		create {classname "logic_relay"
@@ -407,8 +407,6 @@ d2_coast_01
 		//		"VehicleSize" "128"
 		//	}
 		//}
-
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d2_coast_01"} }

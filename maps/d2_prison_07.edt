@@ -140,8 +140,8 @@ d2_prison_07
 				OnTrigger "logic_croom2_move_alyx_to_croom2,Trigger,,0,-1"} }
 
 //Trav|Edt - have turets use citizen code state
+		edit {targetname "turret_buddy" origin "-602 -3364 -163" values {spawnflags "576"} }//non-fast retire (first, only the first match applies)
 		edit {classname "npc_turret_floor" values {spawnflags "704"} }
-		edit {targetname "turret_buddy" origin "-602 -3364 -163" values {spawnflags "576"} }//non-fast retire
 
 		delete {targetname "relationship_turret_vs_combine_hate"}
 		delete {targetname "relationship_turret_vs_alyx_like"}

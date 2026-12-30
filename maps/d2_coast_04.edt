@@ -285,7 +285,7 @@ console
 		create {classname "logic_relay"
 			values {spawnflags "1"
 				targetname "jeepwindow_breakrelay"
-				OnTrigger "autosave,save,,3,-1"
+				OnTrigger "syn_autosave,Save,,3,-1"
 				OnTrigger "syn_spawn_vehicle_3,Enable,,0,-1"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_3b,0,-1"} }
 
@@ -397,16 +397,12 @@ console
 				"OnTrigger" "wussy_relay,Kill,,0,-1"
 			//	"OnTrigger" "fall_trigger,Enable,,0,1"
 //Trav|Edt - add save
-				OnTrigger "autosave,Save,,0,-1"
+				OnTrigger "syn_autosave,Save,,0,-1"
 				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_4,0,-1"
 				OnTrigger "syn_spawn_vehicle_4,Enable,,0,-1"
 				//OnTrigger "MPVS_SPAWN,Kill,,1,-1"
-				"OnTrigger" "CP01,SetCheckpoint,,0,1"
-				"OnTrigger" "CP01,MovePlayers,1,0.1,1"
 			}
 		}
-
-		create { classname "info_player_coop" origin "-2569 2701 1023" values { angles "0 -25 0" StartDisabled "1" targetname "CP01" } }
 
 		// fix filtername
 		//delete { targetname "jeepwindow_jeepfilter" }
@@ -418,7 +414,7 @@ console
 		//	}
 		//}
 
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
+		edit { targetname "antlion_spawner" values { "spawntarget" "!rndplayer" } }
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d2_coast_04"} }

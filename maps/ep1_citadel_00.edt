@@ -402,7 +402,7 @@ ep1_citadel_00
 				targetname "relay_givegravgun_1"
 				OnTrigger "syn_new_weapon,Enable,,0,-1"
 				OnTrigger "syn_new_weapon,EquipAllPlayers,,0.1,-1"
-				OnTrigger "relay_take_grav_gun1Nag,kill,,0,0"
+				OnTrigger "relay_TakeGravGun1Nag,kill,,0,0"
 				OnTrigger "speaker_TakeGravGun1Nag,TurnOff,,0,0"
 				OnTrigger "sprite_gravgun,kill,,0,0"
 				OnTrigger "speaker_TakeGravGun1Nag,kill,,0.1,0"} }

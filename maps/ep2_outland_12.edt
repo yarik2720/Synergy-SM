@@ -45,6 +45,9 @@ ep2_outland_12
 		create {classname "info_player_coop" origin "-480 -6464 -287"//-824 -8598 -318//Return to Base
 			values {angles "0 135 0" targetname "syn_spawn_player_2" StartDisabled "1"} }
 
+		create {classname "info_player_coop" origin "-780 -8552 -315"//Inside the base again
+			values {angles "0 0 0" targetname "syn_spawn_player_3" StartDisabled "1"} }
+
 		create {classname "info_global_settings"
 			values {targetname "syn_global_settings" IsVehicleMap "1"} }
 
@@ -67,7 +70,7 @@ ep2_outland_12
 //--Extra--
 
 //Trav|Edt - raise stirderbuster cap TODO: derp?
-		edit {targetname "game_weapon_manager"
+		edit {classname "game_weapon_manager"
 			origin "542 -5365 -126"
 			values {maxpieces "20"} }
 
@@ -182,7 +185,7 @@ ep2_outland_12
 				"OnTrigger" "alyx_template,ForceSpawn,,0.5,-1"
 				"OnTrigger" "base_gate_door,Close,,0,-1"
 
-				"OnTrigger" "syn_spawn_manager,SetCheckPoint,PS_InBaseAgain,0,-1"
+				"OnTrigger" "syn_spawn_manager,SetCheckPoint,syn_spawn_player_3,0,-1"
 				"OnTrigger" "syn_spawn_manager,MovePlayers,,0.1,-1"
 			}
 		}

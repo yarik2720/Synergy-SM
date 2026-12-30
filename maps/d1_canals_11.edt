@@ -48,16 +48,6 @@ d1_canals_11
 //Don't spawn boats until puzzle solved
 		edit {targetname "hopper_physics_trigger" values {parentname ""} }//removoe parent (prevents logic inputs)
 
-		create {classname "logic_auto"
-			values {spawnflags "1"
-				OnMapSpawn "hopper_physics_trigger,AddOutput,OnTrigger syn_enable_vehiclespawn:Add:1:0:1,0,-1"
-				OnMapSpawn "lock_lever_button,AddOutput,OnPressed syn_enable_vehiclespawn:Add:1:0:1,0,-1"} }
-
-		create {classname "math_counter"
-			values {targetname "syn_enable_vehiclespawn"
-				max "2"
-				OnHitMax "syn_spawn_vehicle_1,Enable,,0,-1"} }
-
 //--Starting Items--
 		create {classname "info_player_equip"
 			values {
@@ -106,8 +96,6 @@ d1_canals_11
 				OnMapSpawn "syn_fakeboat,DisableCollision,,0,-1"
 				OnMapSpawn "trigger_guncave_teleportboat,AddOutput,OnTrigger syn_fakeboat:Enable::0:1,0,-1"
 				OnMapSpawn "trigger_guncave_teleportboat,AddOutput,OnTrigger syn_fakeboat:EnableCollision::0:1,0,-1"
-				OnMapSpawn "trigger_guncave_teleportboat,AddOutput,OnTrigger syn_spawn_vehicle_1:ResetEmpty::0:1,0,-1"
-				//OnMapSpawn "trigger_guncave_teleportboat,AddOutput,OnTrigger syn_spawn_vehicle_1:Disable::0.1:1,0,-1"
 				} }
 
 		create {classname "logic_relay"
@@ -120,8 +108,7 @@ d1_canals_11
 		create {classname "logic_relay"
 			values {spawnflags "1"
 				targetname "logic_labVortBeam_Off"
-				OnTrigger "syn_fakeboat,Kill,,0,-1"
-				OnTrigger "syn_spawn_vehicle_2,Enable,,0.01,-1"} }
+				OnTrigger "syn_fakeboat,Kill,,0,-1"} }
 
 		create {classname "prop_dynamic" origin "6363 4874 -964"//-959
 			values {targetname "syn_fakeboat"
@@ -170,7 +157,6 @@ d1_canals_11
 				OnTrigger "syn_antirush_text,Display,,1,-1"
 				OnPlayersIn "!self,Disable,,1,1"
 				OnPlayersIn "lcs_guncave_gategreet1,Start,,0,-1"
-				OnPlayersIn "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"
 				OnPlayersIn "syn_original_vintage_trigger,Kill,,0,-1"} }//remove vint
 
 		create {classname "game_text"

@@ -79,8 +79,8 @@ d2_prison_08
 	//	"create" { "classname" "info_intermission" "origin" "" "values" { "angles" "" } }
 
 //Trav|Edt - have turets use citizen code state
+		edit {targetname "turret_buddy" origin "-272 856 965" values {spawnflags "576"} }//non-fast retire (first, only the first match applies)
 		edit {classname "npc_turret_floor" values {spawnflags "704"} }
-		edit {targetname "turret_buddy" origin "-272 856 965" values {spawnflags "576"} }//non-fast retire
 
 		delete {targetname "relationship_turret_vs_combine_hate"}
 		delete {targetname "relationship_turret_vs_alyx_like"}
@@ -95,7 +95,7 @@ d2_prison_08
 		delete {targetname "relationship_manhack_vs_turret_hate"}
 
 //Trav|Edt - Fix weird lighting on start
-		delete {classname "trigger_once" origin "-2416 3040 1015.5"}
+		delete {classname "trigger_once" origin "-2336 3040 1015.5"}
 
 		create {classname "logic_auto"
 			values {spawnflags "1"
@@ -105,10 +105,10 @@ d2_prison_08
 				OnMapSpawn "light_3,TurnOn,,1,-1"} }
 
 		create {classname "trigger_once"
-			origin "-2416 3040 1015.5"
+			origin "-2336 3040 1015.5"
 			values {
 				edt_getbspmodelfor_classname "trigger_once"
-				edt_getbspmodelfor_origin "-2416 3040 1015.5"
+				edt_getbspmodelfor_origin "-2336 3040 1015.5"
 				spawnflags "1"
 				OnTrigger "alyx,StopScripting,,0,-1"
 				OnTrigger "unholster,Start,,0,-1"} }

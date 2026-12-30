@@ -1,9 +1,5 @@
 ep1_citadel_04
 {
-	console
-	{
-	physcannon_mega_enabled 0
-	}
 	entity
 	{
 //--Setup--
@@ -104,7 +100,7 @@ ep1_citadel_04
 				"OnTrigger" "door_stalkertrain_1,Close,,0,-1"
 
 				"OnTrigger" "syn_spawn_manager,SetCheckpoint,syn_spawn_player_3,0,-1"
-				"OnTrigger" "CP02,MovePlayers,,0.1,-1"
+				"OnTrigger" "syn_spawn_manager,MovePlayers,,0.1,-1"
 			}
 		}
 

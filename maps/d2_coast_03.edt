@@ -417,6 +417,21 @@ d2_coast_03
 				OnPlayersIn "syn_antirush_light,Kill,,0,1"
 				OnPlayersIn "!self,Disable,,1,1"} }
 
+		create {classname "game_text"
+			values {spawnflags "0"
+				targetname "syn_antirush_text"
+				message "Need More Players to Continue. . ."
+				channel "0"
+				effect "2"
+				x "-1"
+				y "0.85"
+				color "100 100 100"
+				color2 "240 110 0"
+				fadein "0.03"
+				fadeout "1.25"
+				holdtime "2"
+				fxtime "0.25"} }
+
 		create {classname "prop_dynamic" origin "6511.99 13344 0"
 			values {model "models/synergy/tools/syn_transition.mdl"
 				targetname "syn_antirush_wall"
@@ -613,7 +628,7 @@ d2_coast_03
 				fogend "6500"
 				farz "7300"} }
 
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
+		edit { targetname "antlion_spawner" values { "spawntarget" "!rndplayer" } }
 
 //Trav|Edt - Functionality check
 		create {classname "logic_relay" values {targetname "trav_functionality_d2_coast_03"} }

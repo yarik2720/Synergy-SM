@@ -57,7 +57,7 @@ ep1_c17_00a
 			values {spawnflags "1"
 				OnMapSpawn "trigger_elevator_player,AddOutput,OnTrigger npc_template_maker:Kill::0:-1,0,1"
 				OnMapSpawn "trigger_elevator_player,AddOutput,OnTrigger syn_teleport_alyx_relay:Trigger::0:-1,0,1"
-				OnMapSpawn "trigger_elevator_alyx,AddOutput,OnTrigger syn_teleport_alyx:CancelPending::0:-1,0,1"} }
+				OnMapSpawn "trigger_elevator_alyx,AddOutput,OnTrigger syn_teleport_alyx_relay:CancelPending::0:-1,0,1"} }
 
 		create {classname "logic_relay"
 			values {targetname "syn_teleport_alyx_relay"

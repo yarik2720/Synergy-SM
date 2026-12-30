@@ -122,17 +122,6 @@ ep1_c17_01
 
 //End of Trav|Edt
 
-		create { classname "logic_relay" origin "0 0 10"
-			values {
-				"targetname" "relay_closewall"
-				"spawnflags" "1"
-				"StartDisabled" "0"
-
-				"OnTrigger" "syn_spawn_player_2,SetCheckpoint,syn_spawn_player_2,0,0"
-				"OnTrigger" "syn_spawn_player_2,MovePlayers,,.3,0"
-			}
-		}
-
 		// keep door unlocked
 		create { classname "logic_relay" origin "0 0 20"
 			values {

@@ -456,7 +456,7 @@ ep2_outland_02
 			values {
 				"targetname" "InitFrom04"
 				"StartDisabled" "1"
-				"OnTrigger" "syn_spawn_manager,SetCheckPoint,PS_TransEle,0,-1"
+				"OnTrigger" "syn_spawn_manager,SetCheckPoint,syn_spawn_player_3,0,-1"
 			}
 		}
 

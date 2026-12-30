@@ -205,7 +205,7 @@ d1_canals_06
 //Trav|Edt - Extra cops near dropship dropoff and on bridge at end
 		create {classname "npc_template_maker"
 			origin "-8145 10187 -183"
-			values {spawmflags "128"
+			values {spawnflags "128"
 				targetname "syn_vint_trav_temp_cops"
 				angles "0 90 0"
 				MaxNPCCount "3"

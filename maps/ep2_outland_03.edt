@@ -38,7 +38,7 @@ ep2_outland_03
 			values {angles "0 180 0" targetname "syn_spawn_player_1"} }
 //Shaft Lift
 		create {classname "info_player_coop" origin "808.38 -4910.19 -959.97"
-			values {angles "0 -25 0" targetname "syn_spawn_player_" StartDisabled "1"} }//PS_AboveShaft
+			values {angles "0 -25 0" targetname "syn_spawn_player_2" StartDisabled "1"} }
 
 		create {classname "info_global_settings"
 			values {targetname "syn_global_settings" IsVehicleMap "0"} }
@@ -158,7 +158,7 @@ ep2_outland_03
 				"OnTrigger" "vort_barracks_dropdown_trigger,Kill,,0,-1"
 				"OnTrigger" "vort_barracks_teleport,Teleport,,0,-1"
 
-				"OnTrigger" "syn_spawn_manager,SetCheckPoint,PS_AboveShaft,0,-1"
+				"OnTrigger" "syn_spawn_manager,SetCheckPoint,syn_spawn_player_2,0,-1"
 				"OnTrigger" "syn_spawn_manager,MovePlayers,,0.1,-1"
 //Trav|Edt freeze lift when players get to top, then reenable incase something bad happens, and/or stop loopng sound
 				OnTrigger "platform_2,DisableMotion,,0,-1"

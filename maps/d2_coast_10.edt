@@ -428,8 +428,6 @@ d2_coast_10
 		//	}
 		//}
 
-		edit { classname "npc_antlion_maker" values { "spawntarget" "!rndplayer" } }
-
 
 
 //Trav|Edt - Functionality check

@@ -75,7 +75,7 @@ d1_town_05
 				edt_maxs "30 200 200"
 				spawnflags "1"
 				OnTrigger "syn_vint_trav_tmaker_combine1,Enable,,2,-1"
-				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,,0-1"
+				OnTrigger "syn_spawn_manager,SetCheckpoint,syn_spawn_player_2,0,-1"
 				//OnTrigger "syn_spawn_manager,MovePlayers,,0,-1"
 				OnTrigger "syn_vint_syn_warehouse_backtrack,Enable,,2,-1"
 				//OnTrigger "syn_vint_syn_warehouse_backtrack,EnableCollision,,2,-1"

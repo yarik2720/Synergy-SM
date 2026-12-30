@@ -103,7 +103,7 @@ d1_eli_01
 //don't let actors die
 		create {classname "logic_auto"
 			values {spawnflags "1"
-				OnMapSpawn "npc_*,SetDamageFilter,syn_filter_null,0,-1"} }
+				OnMapSpawn "npc_*,SetDamageFilter,syn_dfilter_null,0,-1"} }
 
 		create {classname "filter_activator_name"
 			values {targetname "syn_dfilter_null"
@@ -149,7 +149,7 @@ d1_eli_01
 				angles	"0 270 0"
 				targetname	"syn_vint_ss_trav1"
 				m_fMoveTo	"1"
-				OnEndSequence "syn_vint_trav,Kill,,-1,0-1" } }
+				OnEndSequence "syn_vint_trav,Kill,,0,-1" } }
 
 //Trav|Edt - trigger gman 1
 		create {classname "trigger_once"
@@ -188,7 +188,7 @@ d1_eli_01
 				angles "0 90 0"
 				targetname "syn_vint_ss_trav2_2"
 				m_fMoveTo	"1"
-				OnEndSequence "syn_vint_trav_2,Kill,,-1,0-1" } }
+				OnEndSequence "syn_vint_trav_2,Kill,,0,-1" } }
 
 //Trav|Edt - trigger gman 2
 		create {classname "trigger_once"
